@@ -82,61 +82,6 @@ Detection involves logging process execution with command-line arguments and mon
 
 ---
 
-## 🔧 Environment Variables
-
-| Variable | Default | Description |
-|-----------|----------|-------------|
-| `PINECONE_API_KEY` | *(required)* | Your Pinecone API key |
-| `CYBER_EMBED_MODEL` | `nomic-embed-text` | Embedding model |
-| `CYBER_LLM_MODEL` | `hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF` | LLM model |
-| `CYBER_INDEX_PATH` | `cti_index.json` | Local JSON cache |
-| `CYBER_CHUNK_CHARS` | `1300` | Characters per chunk |
-| `CYBER_CHUNK_OVERLAP` | `200` | Overlap between chunks |
-| `CYBER_TOP_K` | `6` | Top retrievals for context |
-
----
-
-## 📂 Recommended Repository Layout
-
-```
-.
-├── RAG_mitre_cti_pinecone.py
-├── README.md
-├── requirements.txt
-├── .env.example
-├── .gitignore
-└── docs/
-    └── usage.md
-```
-
----
-
-## 🧾 .gitignore
-
-```gitignore
-# Python cache
-__pycache__/
-*.pyc
-.venv/
-env/
-venv/
-
-# Local configs
-.env
-*.local
-
-# Large data
-cti/
-*.json
-*.parquet
-*.feather
-
-# OS
-.DS_Store
-```
-
----
-
 ## 🧩 requirements.txt
 
 ```text
@@ -148,38 +93,6 @@ chardet>=5.2.0
 pypdf>=4.0.0
 ollama>=0.3.0
 ```
-
----
-
-## 🧱 .env.example
-
-```env
-PINECONE_API_KEY=your_pinecone_key_here
-CYBER_EMBED_MODEL=nomic-embed-text
-CYBER_LLM_MODEL=hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF
-CYBER_INDEX_PATH=cti_index.json
-CYBER_CHUNK_CHARS=1300
-CYBER_CHUNK_OVERLAP=200
-CYBER_TOP_K=6
-```
-
----
-
-## 📦 What to Upload to GitHub
-
-✅ **Upload**
-- `RAG_mitre_cti_pinecone.py`
-- `README.md`
-- `requirements.txt`
-- `.env.example`
-- `.gitignore`
-- `docs/usage.md` *(optional)*
-
-🚫 **Do Not Upload**
-- `cti/` (MITRE dataset)
-- `cti_index.json`, `mitre_relationships.json`, `rag_index.json`
-- Any local test files such as `fall25.json`
-- `.venv/` or local model files
 
 ---
 
